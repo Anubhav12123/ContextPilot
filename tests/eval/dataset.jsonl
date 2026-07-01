@@ -1,0 +1,24 @@
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "How does the Session class manage persistent cookies and connection reuse across requests?", "expected_file": "src/requests/sessions.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is HTTP Basic and Digest authentication implemented?", "expected_file": "src/requests/auth.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where are the custom exception classes like ConnectionError and Timeout defined?", "expected_file": "src/requests/exceptions.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the PreparedRequest class that represents a fully assembled HTTP request?", "expected_file": "src/requests/models.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where does the library implement its cookie jar and cookie extraction utilities?", "expected_file": "src/requests/cookies.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the retry and connection pooling adapter for HTTP and HTTPS implemented?", "expected_file": "src/requests/adapters.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where are helper functions like get_encoding_from_headers and default_headers defined?", "expected_file": "src/requests/utils.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the top-level convenience API like requests.get and requests.post defined?", "expected_file": "src/requests/api.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the mapping from HTTP status codes to names like codes.ok defined?", "expected_file": "src/requests/status_codes.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the CaseInsensitiveDict data structure implemented?", "expected_file": "src/requests/structures.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where does the library define execution of pre-request and response hooks?", "expected_file": "src/requests/hooks.py"}
+{"repo": "requests", "repo_url": "https://github.com/psf/requests.git", "question": "Where is the version number of the requests package defined?", "expected_file": "src/requests/__version__.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the Flask application class itself defined?", "expected_file": "src/flask/app.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where are Blueprint objects implemented for organizing routes into reusable components?", "expected_file": "src/flask/blueprints.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is application and request context push and pop management implemented?", "expected_file": "src/flask/ctx.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where are the global proxy objects like request and g defined?", "expected_file": "src/flask/globals.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the command line interface for commands like flask run implemented?", "expected_file": "src/flask/cli.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the Config object for loading application configuration defined?", "expected_file": "src/flask/config.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where are Flask's signal definitions like request_started implemented?", "expected_file": "src/flask/signals.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the Jinja templating integration implemented?", "expected_file": "src/flask/templating.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where are the Request and Response wrapper classes defined?", "expected_file": "src/flask/wrappers.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the test client for simulating requests to a Flask app implemented?", "expected_file": "src/flask/testing.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where are helper utility functions like url_for and flash implemented?", "expected_file": "src/flask/helpers.py"}
+{"repo": "flask", "repo_url": "https://github.com/pallets/flask.git", "question": "Where is the signed cookie session interface implemented?", "expected_file": "src/flask/sessions.py"}

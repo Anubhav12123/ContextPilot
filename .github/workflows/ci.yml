@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install
+        run: pip install -e ".[dev,anthropic]"
+
+      - name: Lint (ruff)
+        run: ruff check contextpilot tests
+
+      - name: Type check (mypy)
+        run: mypy contextpilot
+
+      - name: Test
+        run: pytest tests/unit tests/integration -v --cov=contextpilot --cov-report=term-missing
+
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install
+        run: npm install
+
+      - name: Type check
+        run: npx tsc -p ./ --noEmit
+
+      - name: Build (extension host + webview bundle)
+        run: npm run build

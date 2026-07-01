@@ -1,0 +1,15 @@
+.venv
+__pycache__
+*.pyc
+.git
+.contextpilot
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+extension/node_modules
+extension/out
+extension/webview-dist
+tests
+docs

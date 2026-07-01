@@ -1,0 +1,31 @@
+# Single-container mode: runs the FastAPI backend against a mounted repo,
+# with the embedded ChromaDB + SQLite index persisted to a named volume.
+#
+# This is what's actually implemented today. The commented-out services
+# below sketch the Team-tier (see README pricing table, marked "future") —
+# a standalone ChromaDB server for a shared team index and Redis for a
+# cross-request cache — neither of which exists in this codebase yet.
+# Don't uncomment them expecting them to work.
+services:
+  api:
+    build: .
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./:/repo:ro
+      - contextpilot-index:/repo/.contextpilot
+    environment:
+      - CONTEXTPILOT_EMBEDDING_BACKEND=local
+      # - OPENAI_API_KEY=
+      # - ANTHROPIC_API_KEY=
+
+  # chromadb-server:
+  #   image: chromadb/chroma:latest
+  #   ports: ["8000:8000"]
+  #
+  # redis:
+  #   image: redis:7-alpine
+  #   ports: ["6379:6379"]
+
+volumes:
+  contextpilot-index:

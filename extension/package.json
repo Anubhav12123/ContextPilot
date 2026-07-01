@@ -1,0 +1,136 @@
+{
+  "name": "contextpilot",
+  "displayName": "ContextPilot",
+  "description": "AI-powered codebase memory for Claude Code, Cursor, and Copilot — codebase Q&A, convention checking, and architecture mapping, right in your editor.",
+  "version": "0.1.0",
+  "publisher": "anubhavdixit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anubhav12123/contextpilot"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "mcp",
+    "model context protocol",
+    "rag",
+    "codebase search",
+    "claude",
+    "copilot",
+    "cursor"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextpilot.indexWorkspace",
+        "title": "ContextPilot: Index Workspace"
+      },
+      {
+        "command": "contextpilot.askQuestion",
+        "title": "ContextPilot: Ask Question"
+      },
+      {
+        "command": "contextpilot.checkConventions",
+        "title": "ContextPilot: Check Conventions"
+      },
+      {
+        "command": "contextpilot.findSimilarCode",
+        "title": "ContextPilot: Find Similar Code"
+      },
+      {
+        "command": "contextpilot.showArchitecture",
+        "title": "ContextPilot: Show Architecture"
+      },
+      {
+        "command": "contextpilot.restartServer",
+        "title": "ContextPilot: Restart Backend Server"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "contextpilot",
+          "title": "ContextPilot",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "contextpilot": [
+        {
+          "type": "webview",
+          "id": "contextpilot.qaPanel",
+          "name": "Codebase Q&A"
+        },
+        {
+          "type": "webview",
+          "id": "contextpilot.conventionPanel",
+          "name": "Convention Checker"
+        },
+        {
+          "type": "webview",
+          "id": "contextpilot.architecturePanel",
+          "name": "Architecture Map"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ContextPilot",
+      "properties": {
+        "contextpilot.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a Python interpreter with `contextpilot` installed. Leave empty to auto-detect."
+        },
+        "contextpilot.apiPort": {
+          "type": "number",
+          "default": 8765,
+          "description": "Port used for the local ContextPilot API server."
+        },
+        "contextpilot.autoIndexOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically index the workspace when it's opened."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./ && webpack --config webpack.config.js",
+    "watch": "webpack --config webpack.config.js --watch",
+    "build": "npm run compile",
+    "vscode:prepublish": "npm run build",
+    "lint": "eslint src --ext ts,tsx"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "css-loader": "^6.10.0",
+    "eslint": "^8.57.0",
+    "style-loader": "^3.3.4",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.0",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

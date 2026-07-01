@@ -1,0 +1,38 @@
+name: Nightly retrieval evaluation
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC daily
+  workflow_dispatch: {}
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Run retrieval evaluation against real repos
+        run: python -m tests.eval.run_eval --repos-dir /tmp/cp_eval_repos
+
+      - name: Fail the build if Recall@5 regresses
+        run: |
+          python -m tests.eval.run_eval --repos-dir /tmp/cp_eval_repos | tee eval_output.txt
+          python - <<'EOF'
+          import re, sys
+          text = open("eval_output.txt").read()
+          match = re.search(r"reranked\s+([\d.]+)\s+([\d.]+)", text)
+          if not match:
+              print("Could not parse eval output"); sys.exit(1)
+          recall = float(match.group(1))
+          threshold = 0.75
+          print(f"reranked Recall@5 = {recall} (threshold {threshold})")
+          sys.exit(0 if recall >= threshold else 1)
+          EOF
