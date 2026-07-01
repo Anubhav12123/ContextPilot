@@ -9,11 +9,20 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from pathlib import Path
-
-from git import GitCommandError, InvalidGitRepositoryError, Repo
+from typing import TYPE_CHECKING
 
 from contextpilot.llm import get_llm_client
 from contextpilot.types import BugPattern, GitCommit
+
+if TYPE_CHECKING:
+    from git import Repo
+
+# `gitpython` probes for the `git` binary at import time and raises
+# ImportError immediately if it isn't found. Importing it lazily (only when
+# a GitProcessor is actually constructed) means the rest of ContextPilot —
+# indexing, retrieval, MCP tools that never touch git history — keeps
+# working even in an environment without git installed (e.g. a minimal
+# container image that forgot to install it).
 
 _BUG_KEYWORDS = re.compile(r"\b(fix(e[sd])?|bug|error|crash|revert|patch|regression|broken)\b", re.IGNORECASE)
 
@@ -30,8 +39,14 @@ Diff (truncated):
 class GitProcessor:
     def __init__(self, repo_root: Path):
         try:
-            self.repo = Repo(repo_root)
-        except InvalidGitRepositoryError as e:
+            import git
+        except ImportError as e:
+            raise ValueError("the `git` executable is not installed or not on PATH") from e
+
+        self._git = git
+        try:
+            self.repo: Repo = git.Repo(repo_root)
+        except git.InvalidGitRepositoryError as e:
             raise ValueError(f"{repo_root} is not a git repository") from e
         self._llm = get_llm_client()
 
@@ -39,7 +54,7 @@ class GitProcessor:
         try:
             _ = self.repo.head.commit
             return True
-        except (ValueError, GitCommandError):
+        except (ValueError, self._git.GitCommandError):
             return False
 
     def iter_commits(self, limit: int = 500, skip_hashes: set[str] | None = None) -> Iterator[GitCommit]:

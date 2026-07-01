@@ -12,7 +12,8 @@ services:
     ports:
       - "8765:8765"
     volumes:
-      - ./:/repo:ro
+      # Not read-only: ContextPilot writes its index into <repo>/.contextpilot/.
+      - ./:/repo
       - contextpilot-index:/repo/.contextpilot
     environment:
       - CONTEXTPILOT_EMBEDDING_BACKEND=local

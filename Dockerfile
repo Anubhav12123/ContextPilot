@@ -1,5 +1,11 @@
 FROM python:3.12-slim
 
+# gitpython shells out to the real `git` binary — without it, importing
+# contextpilot.indexing.git_processor (and therefore the whole app) fails
+# at startup with "Bad git executable".
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY pyproject.toml README.md ./
